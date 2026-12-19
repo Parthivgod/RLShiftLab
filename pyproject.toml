@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rlshiftlab"
+version = "0.3.0"
+description = "Stress-test frozen RL policies under controlled shifts and get degradation curves with confidence intervals."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["gymnasium>=0.29,<2", "numpy>=1.23", "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff", "build", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rlshiftlab"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/docs/cartpole-degradation.png",
+  "/.github",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/pyproject.toml",
+]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py39"
